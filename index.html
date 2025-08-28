@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebook de Receitas Fitness</title>
+    <style>
+        /* Importa a fonte Inter do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #FF0000;   /* Vermelho vibrante */
+            --secondary-color: #0000FF; /* Azul forte */
+            --accent-color: #FFFF00;    /* Amarelo */
+            --background-light: #f0f8ff; /* Azul claro para o fundo */
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--background-light), #ffefd5);
+            color: var(--text-color);
+            transition: background-color 0.5s ease;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Menu de Navegação */
+        .menu {
+            background-color: var(--primary-color);
+            border-radius: 15px;
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .menu a:hover {
+            color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* Conteúdo Principal */
+        .page {
+            display: none; /* Esconde todas as páginas por padrão */
+        }
+
+        .page.active {
+            display: block; /* Mostra apenas a página ativa */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .cabecalho, .secao-video {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .cabecalho h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .cabecalho p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .secao-ebook {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px;
+            border-radius: 15px;
+            background-color: #f9f9f9;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .imagem-ebook {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .imagem-ebook:hover {
+            transform: translateY(-10px);
+        }
+
+        .info-venda {
+            flex-grow: 1;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .info-venda h2 {
+            color: var(--text-color);
+            font-size: 2rem;
+        }
+
+        .texto-incentivo {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            font-style: italic;
+        }
+
+        .preco {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0 5px;
+        }
+
+        .parcelamento {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .botao-compra {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .botao-compra:hover {
+            background-color: #0000CC; /* Azul um pouco mais escuro */
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Seção de Vídeo */
+        .secao-video h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Pop-up */
+        .popup {
+            display: none; /* Inicia oculto */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .popup-conteudo {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            max-width: 90%;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .popup-conteudo h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 0;
+        }
+
+        .fechar-popup {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .fechar-popup:hover {
+            color: #333;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Seções de Receitas, Depoimentos e Contato */
+        .secao-conteudo {
+            padding: 30px;
+            border-radius: 15px;
+            background-color: var(--white);
+            margin-top: 20px;
+        }
+
+        .secao-conteudo h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .receita, .depoimento, .formulario-contato {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .receita h3, .depoimento h3 {
+            color: var(--secondary-color);
+        }
+
+        /* Estilos do Formulário de Contato */
+        .formulario-contato label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .formulario-contato input, .formulario-contato textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .formulario-contato input[type="submit"] {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1.1rem;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .formulario-contato input[type="submit"]:hover {
+            background-color: #0000CC;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .secao-ebook {
+                flex-direction: column;
+            }
+
+            .info-venda, .imagem-ebook {
+                max-width: 100%;
+            }
+
+            .cabecalho h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pop-up de boas-vindas -->
+    <div id="popup-bem-vindo" class="popup">
+        <div class="popup-conteudo">
+            <span class="fechar-popup" onclick="fecharPopup()">&times;</span>
+            <h2>Bem-vindo(a)!</h2>
+            <p>Descubra o segredo de uma alimentação saudável e saborosa!</p>
+        </div>
+    </div>
+
+    <!-- Container principal -->
+    <div class="container">
+        <nav class="menu">
+            <ul>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('receitas')">Receitas Grátis</a></li>
+                <li><a href="#" onclick="showPage('depoimentos')">Depoimentos</a></li>
+                <li><a href="#" onclick="showPage('contato')">Contato</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- Conteúdo da página Home -->
+            <div id="home" class="page active">
+                <header class="cabecalho">
+                    <h1>Transforme sua Cozinha e sua Saúde</h1>
+                    <p>Com nosso Ebook de Receitas Fitness, a vida saudável nunca foi tão fácil e gostosa!</p>
+                </header>
+                
+                <div class="secao-ebook">
+                    <img src="imagem/Emagrecendo com Sabores Saudáveis.png" alt="Capa do Ebook de Receitas" class="imagem-ebook">
+                    <div class="info-venda">
+                        <h2>Ebook: Receitas Saudáveis para o Dia a Dia</h2>
+                        <p class="texto-incentivo">
+                            Chegou a hora de dar um passo em direção a um estilo de vida mais leve. Nosso Ebook
+                            oferece receitas práticas, saborosas e que se encaixam perfeitamente na sua rotina.
+                            De pratos principais a lanches rápidos, tudo para você se alimentar bem sem abrir mão do sabor.
+                        </p>
+                        <p class="preco">Por apenas R$ 17,90</p>
+                        <p class="parcelamento">ou em até 3x no cartão</p>
+                        <a href="https://pay.kiwify.com.br/Xagy4FR" class="botao-compra" target="_blank">
+                            Compre Agora
+                        </a>
+                    </div>
+                </div>
+
+                <div class="secao-video">
+                    <h3>Assista a uma prévia de uma receita:</h3>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/zBocWfPf6zk"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo da página de Receitas Grátis -->
+            <div id="receitas" class="page">
+                <main class="secao-conteudo">
+                    <h2>Nossas Receitas Fitness Grátis</h2>
+                    
+                    <article class="receita">
+                        <h3>Smoothie de Maracujá com Chia</h3>
+                        <p>Uma bebida refrescante e nutritiva, perfeita para o lanche da tarde.</p>
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>1 polpa de maracujá</li>
+                            <li>1 banana congelada</li>
+                            <li>1 colher de sopa de sementes de chia</li>
+                            <li>200 ml de água de coco ou leite vegetal</li>
+                            <li>Mel ou adoçante natural a gosto</li>
+                        </ul>
+                        <h4>Modo de preparo:</h4>
+                        <ol>
+                            <li>Bata todos os ingredientes no liquidificador até obter uma mistura homogênea.</li>
+                            <li>Sirva imediatamente.</li>
+                        </ol>
+                    </article>
+                    
+                    <article class="receita">
+                        <h3>Omelete Colorida</h3>
+                        <p>Um prato rápido e completo para um café da manhã ou almoço leve.</p>
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>2 ovos grandes</li>
+                            <li>1/4 de pimentão vermelho picado</li>
+                            <li>1/4 de pimentão amarelo picado</li>
+                            <li>1/4 de cebola picada</li>
+                            <li>Sal e pimenta do reino a gosto</li>
+                            <li>Queijo cottage ou ricota (opcional)</li>
+                        </ul>
+                        <h4>Modo de preparo:</h4>
+                        <ol>
+                            <li>Em uma frigideira antiaderente, refogue a cebola e os pimentões.</li>
+                            <li>Em uma tigela, bata os ovos com sal e pimenta.</li>
+                            <li>Despeje os ovos batidos sobre os vegetais na frigideira.</li>
+                            <li>Cozinhe em fogo baixo até firmar, adicione o queijo se desejar e dobre a omelete.</li>
+                        </ol>
+                    </article>
+
+                    <article class="receita">
+                        <h3>Bolo de Aveia e Banana</h3>
+                        <p>O bolo perfeito para um doce sem culpa.</p>
+                        <h4>Ingredientes:</h4>
+                        <ul>
+                            <li>3 bananas maduras amassadas</li>
+                            <li>2 ovos</li>
+                            <li>1 e 1/2 xícaras de aveia em flocos finos</li>
+                            <li>1/2 xícara de leite ou bebida vegetal</li>
+                            <li>1 colher de sopa de fermento em pó</li>
+                            <li>Canela em pó a gosto</li>
+                        </ul>
+                        <h4>Modo de preparo:</h4>
+                        <ol>
+                            <li>Pré-aqueça o forno a 180°C.</li>
+                            <li>Em uma tigela, misture a banana amassada, os ovos, a aveia, o leite e a canela.</li>
+                            <li>Adicione o fermento e misture delicadamente.</li>
+                            <li>Despeje a massa em uma forma untada e asse por aproximadamente 30-40 minutos.</li>
+                        </ol>
+                    </article>
+                </main>
+            </div>
+            
+            <!-- Conteúdo da página de Depoimentos -->
+            <div id="depoimentos" class="page">
+                <main class="secao-conteudo">
+                    <h2>O que nossos clientes dizem</h2>
+
+                    <article class="depoimento">
+                        <h3>João S.</h3>
+                        <p>"Comprei o ebook e não me arrependo! As receitas são fáceis de fazer e muito saborosas. Minha rotina alimentar mudou completamente para melhor."</p>
+                    </article>
+
+                    <article class="depoimento">
+                        <h3>Mariana L.</h3>
+                        <p>"Estava procurando por opções saudáveis e encontrei o ebook. As receitas são incríveis e a transformação na minha saúde foi visível. Recomendo muito!"</p>
+                    </article>
+                </main>
+            </div>
+
+            <!-- Conteúdo da página de Contato -->
+            <div id="contato" class="page">
+                <main class="secao-conteudo">
+                    <h2>Fale Conosco</h2>
+                    <p>Envie sua mensagem e responderemos o mais breve possível.</p>
+                    
+                    <!-- Este formulário pode ser processado com PHP. -->
+                    <form action="#" method="post" class="formulario-contato">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" required>
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="mensagem">Mensagem:</label>
+                        <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+
+                        <input type="submit" value="Enviar Mensagem">
+                    </form>
+                </main>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Função para mostrar o pop-up de boas-vindas
+        function mostrarPopup() {
+            const popup = document.getElementById('popup-bem-vindo');
+            if (popup) {
+                popup.style.display = 'flex';
+            }
+        }
+
+        // Função para fechar o pop-up
+        function fecharPopup() {
+            const popup = document.getElementById('popup-bem-vindo');
+            if (popup) {
+                popup.style.display = 'none';
+            }
+        }
+
+        // Função para exibir a página correta
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Inicializa a página Home e mostra o pop-up
+        window.onload = function() {
+            showPage('home');
+            mostrarPopup();
+        }
+    </script>
+</body>
+</html>
